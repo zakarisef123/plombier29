@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#18548a"/><stop offset="1" stop-color="#0a2a47"/></linearGradient>
+    <linearGradient id="cu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eda06a"/><stop offset="1" stop-color="#b5591f"/></linearGradient>
+    <clipPath id="c"><rect width="200" height="200" rx="40"/></clipPath>
+  </defs>
+  <g clip-path="url(#c)">
+    <rect width="200" height="200" fill="url(#sea)"/>
+    <!-- faisceaux du phare -->
+    <path d="M100 52 L0 22 L0 70 Z" fill="#3fb3ea" opacity=".22"/>
+    <path d="M100 52 L200 22 L200 70 Z" fill="#3fb3ea" opacity=".22"/>
+    <!-- tour du phare, bandes cuivre et blanc -->
+    <path d="M84 76 L116 76 L124 160 L76 160 Z" fill="#f4f8fb"/>
+    <path d="M82.6 92 L117.4 92 L119 108 L81 108 Z" fill="url(#cu)"/>
+    <path d="M80.1 120 L119.9 120 L121.5 136 L78.5 136 Z" fill="url(#cu)"/>
+    <rect x="80" y="70" width="40" height="8" rx="2" fill="#c9d3dc"/>
+    <!-- lanterne : une goutte d'eau -->
+    <path d="M100 26 C100 26 86 44 86 53 a14 14 0 0 0 28 0 C114 44 100 26 100 26 Z" fill="#3fb3ea" stroke="#f4f8fb" stroke-width="3"/>
+    <!-- vagues : arrivée chaude et froide -->
+    <path d="M-5 162 q13 -11 26 0 t26 0 t26 0 t26 0 t26 0 t26 0 t26 0 t26 0 V210 H-5 Z" fill="#1d86d4"/>
+    <path d="M-5 178 q13 -11 26 0 t26 0 t26 0 t26 0 t26 0 t26 0 t26 0 t26 0 V210 H-5 Z" fill="#0a2a47"/>
+    <path d="M-5 162 q13 -11 26 0 t26 0 t26 0 t26 0 t26 0 t26 0 t26 0 t26 0" fill="none" stroke="#d8392b" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</svg>
