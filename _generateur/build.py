@@ -394,6 +394,37 @@ def finistere_map(small=False, active=None):
       {"".join(dots)}
     </svg>'''
 
+# ------------------------------------------------------------------ CARTE INTERACTIVE (Leaflet)
+MAIN_V = {"brest","quimper","morlaix","concarneau","quimperle","landerneau","chateaulin","douarnenez","crozon","carhaix-plouguer"}
+def carte_section(title="Carte interactive : trouvez votre artisan", sub="Cliquez sur une ville, cherchez votre commune ou laissez-nous vous localiser : nous vous indiquons la ville du réseau la plus proche, avec ses services et son numéro.", bg="sec-white"):
+    data = {"tel": TEL, "telIntl": TELI,
+            "services": [{"slug": s["slug"], "court": s["court"]} for s in SERVICES],
+            "villes": [{"slug": v["slug"], "nom": v["nom"], "cp": v["cp"], "lat": v["lat"], "lon": v["lon"],
+                        "secteur": ZON[v["secteur"]]["nom"], "main": v["slug"] in MAIN_V} for v in VILLES]}
+    groups = ""
+    for z in ZONES:
+        btns = "".join(f'<button type="button" data-ville="{v["slug"]}" data-extra="{esc(v["cp"] + " " + v["lieux"] + " " + " ".join(z["communes"]))}">{ic("pin",15)}<span>{esc(v["nom"])}</span><small>{v["cp"]}</small></button>' for v in VILLES if v["secteur"] == z["slug"])
+        groups += f'<div class="clist-g"><p>{esc(z["nom"])}</p>{btns}</div>'
+    return f'''<section class="sec {bg}" id="carte-section"><div class="wrap">
+  {sec_head("Carte du Finistère", title, sub)}
+  <div class="carte-wrap">
+    <div class="carte-side">
+      <label class="carte-search" for="carte-q">{ic("search",18)}<input type="search" id="carte-q" placeholder="Commune ou code postal…" autocomplete="off"></label>
+      <button type="button" class="btn btn-dark btn-block" id="carte-geo">{ic("pin",18)} Trouver l'artisan le plus proche</button>
+      <p class="carte-msg" id="carte-msg" aria-live="polite"></p>
+      <div class="clist" id="carte-list">{groups}</div>
+      <p class="carte-note">Commune absente de la liste ? Nous couvrons tout le Finistère : <a href="tel:{TELI}">{TEL}</a>.</p>
+    </div>
+    <div class="carte-map"><div id="carte" role="region" aria-label="Carte interactive des villes du réseau dans le Finistère"></div></div>
+  </div>
+</div>
+<script type="application/json" id="carte-data">{json.dumps(data, ensure_ascii=False)}</script>
+<link rel="stylesheet" href="/assets/leaflet/leaflet.css">
+<script src="/assets/leaflet/leaflet.js" defer></script>
+<script src="/assets/finistere-contour.js" defer></script>
+<script src="/assets/carte.js?v={asset_v("carte.js")}" defer></script>
+</section>'''
+
 # ------------------------------------------------------------------ PAGES
 def p_home():
     svc_cards = "".join(f'''<article class="svc">
@@ -406,7 +437,7 @@ def p_home():
              ("Travail & facture", "Intervention soignée, facture détaillée, et le même numéro pour tout suivi.")]
     steps_html = "".join(f'<li><span class="st-n">{i+1:02d}</span><h3>{a}</h3><p>{b}</p></li>' for i, (a, b) in enumerate(steps))
     zones_list = "".join(f'''<li><a href="{vurl(v)}"><span class="zl-n">{i+1:02d}</span><span class="zl-t"><strong>Plombier {esc(v["nom"])}</strong><small>{esc(v["cp"])} · {esc(ZON[v["secteur"]]["nom"])}</small></span>{ic("arrow",18)}</a></li>''' for i, v in enumerate([VIL[c] for c in ["brest","quimper","morlaix","concarneau","quimperle","landerneau","douarnenez","crozon"]]))
-    chs = "".join(chantier_card(c) for c in ["salle-de-bain-avant-apres-3", "installation-chaudiere-ballon-cuivre", "descente-eau-avant-apres", "siphon-robinets-arret-lavabo"])
+    chs = "".join(chantier_card(c) for c in ["salle-de-bain-renovation-complete", "douche-italienne-avant-apres", "chauffe-eau-ballon-avant-apres", "wc-avant-apres"])
     urg = "".join(f'<a href="/{u[3]}/" class="u-chip">{esc(u[0])}</a>' for u in URGENCES[:4])
     body = f'''
 <section class="hero">
@@ -419,7 +450,7 @@ def p_home():
       <div class="hero-proof"><span>{ic("shield",18)} Décennale &amp; RC pro</span><span>{ic("clock",18)} 7j/7, soirs et week-ends</span><span>{ic("euro",18)} Devis gratuit</span></div>
     </div>
     <div class="hero-media">
-      <img src="/images/plombier-devis-client.jpg" alt="Artisan plombier présentant le devis à une cliente avant l'intervention" width="736" height="736" loading="eager">
+      <img src="/images/hero-plombier.jpg" alt="Artisan plombier intervenant sur un collecteur d'eau en cuivre" width="1600" height="1067" loading="eager">
       <div class="hero-card"><span class="pulse" aria-hidden="true"></span><div><strong>Prix annoncé sur place</strong><small>avant toute intervention</small></div></div>
       <div class="hero-badge"><strong>29</strong><small>Tout le<br>Finistère</small></div>
     </div>
@@ -445,7 +476,7 @@ def p_home():
     <p>Immeubles de la Reconstruction à Brest, maisons à pans de bois de Morlaix et du Vieux Quimper, longères en pierre de l'intérieur, maisons de vacances exposées aux embruns de la presqu'île au pays bigouden : en 10 ans, nos artisans ont croisé à peu près toutes les pannes que le Finistère peut réserver.</p>
     <div class="btns"><a href="/notre-reseau/" class="btn btn-accent">Découvrir le réseau {ic("arrow",18)}</a><a href="tel:{TELI}" class="btn btn-ghost-light">Parler à un plombier</a></div>
   </div>
-  <div class="about-map">{finistere_map()}<p class="map-cap">Un seul numéro pour tout le Finistère. Cliquez sur une ville pour ouvrir sa page.</p></div>
+  <div class="about-photo"><img src="/images/plombier-devis-client.jpg" alt="Artisans plombiers préparant le devis dans une cuisine" width="1400" height="784" loading="lazy"><div class="about-tag"><strong>18 villes</strong><span>un seul numéro</span></div></div>
 </div></section>
 
 <section class="sec sec-white"><div class="wrap">
@@ -460,11 +491,7 @@ def p_home():
   <div class="ch-grid">{chs}</div>
 </div></section>
 
-<section class="sec sec-white" id="zones"><div class="wrap zones-home">
-  <div>{sec_head("Secteurs d'intervention", "Plombier dans tout le Finistère", "De la pointe Saint-Mathieu à la Laïta, de Roscoff à Penmarch : nos artisans couvrent tout le département. Votre commune n'est pas citée ? Appelez-nous, nous vous donnons le délai chez vous.")}
-  <a href="/zones-intervention/" class="link-arrow">Toutes nos zones d'intervention {ic("arrow",16)}</a></div>
-  <ul class="zlist">{zones_list}</ul>
-</div></section>
+{carte_section()}
 
 {guarantees("Des artisans que vous rappellerez l'an prochain")}
 
@@ -607,11 +634,11 @@ def p_zones():
         cards += f'<article class="zcard"><span class="zl-n">{i+1:02d}</span><h2>{esc(z["nom"])}</h2><p>{esc(z["court"])}</p><div class="zcities">{cities}</div><ul class="tags">{tags}</ul></article>'
     body = page_hero(cr, "Villes d'intervention", "Plombier dans tout le Finistère (29)",
                      "Six secteurs, dix-huit villes principales, un seul numéro. Où que vous soyez dans le département, c'est l'artisan de notre réseau le plus proche qui intervient.") + (
-        f'<section class="sec sec-white"><div class="wrap zones-page">'
-        f'<div class="zp-map">{finistere_map()}<p class="map-cap">Cliquez sur un point pour ouvrir la page de la ville.</p></div>'
-        f'<div class="zcards">{cards}</div></div></section>'
+        carte_section("Carte interactive du Finistère") +
+        f'<section class="sec sec-stone"><div class="wrap">'
+        f'<div class="zcards zcards-full">{cards}</div></div></section>'
         f'<section class="sec sec-stone"><div class="wrap narrow prose center-prose"><h2>Votre commune n\'apparaît pas ?</h2><p>Nos artisans couvrent l\'ensemble du Finistère, sur la côte comme dans les terres. Appelez le <a href="tel:{TELI}">{TEL}</a> : nous vous donnons un délai réaliste pour votre commune.</p></div></section>'
-        f'{guarantees()}{cta_band()}')
+        f'{carte_section("Trouvez l&#x27;artisan le plus proche de chez vous", bg="sec-stone")}{guarantees()}{cta_band()}')
     page("/zones-intervention/", "Plombier dans tout le Finistère (29) : nos villes d'intervention",
          "Plombier à Brest, Quimper, Morlaix, Concarneau, Quimperlé, Landerneau, Douarnenez, Crozon, Châteaulin, Carhaix et dans tout le Finistère. Un artisan proche, 7j/7. 06 85 79 47 71.",
          body, "zones", [crumbs_schema(cr)])

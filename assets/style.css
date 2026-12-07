@@ -595,3 +595,71 @@ a.m-sm:hover .dot{fill:var(--hot);}
 @media (min-width:600px){ .cities{grid-template-columns:1fr 1fr;} }
 @media (min-width:900px){ .cities{grid-template-columns:repeat(3,1fr);} }
 @media (min-width:1100px){ .cities{grid-template-columns:repeat(4,1fr);} }
+
+/* ===== Carte interactive ===== */
+.carte-wrap{display:grid; gap:1rem; border:1px solid var(--line); border-radius:var(--r-lg); overflow:hidden; background:var(--white); box-shadow:var(--sh);}
+.carte-side{padding:1.1rem; display:flex; flex-direction:column; gap:.8rem; min-width:0;}
+.carte-search{display:flex; align-items:center; gap:.5rem; border:1.5px solid var(--line); border-radius:var(--r); padding:0 .8rem; background:#fff;}
+.carte-search svg{color:var(--muted); flex-shrink:0;}
+.carte-search input{border:0; outline:0; font:600 1rem var(--f-b); padding:.8rem 0; width:100%; background:transparent; color:var(--text);}
+.carte-search:focus-within{border-color:var(--night); box-shadow:0 0 0 3px rgba(10,42,71,.1);}
+.carte-msg{margin:0; font-size:.88rem; color:var(--muted); min-height:1.2em;}
+.carte-msg a{color:var(--accent-d); font-weight:800;}
+.clist{display:flex; flex-direction:column; gap:.9rem; max-height:260px; overflow-y:auto; padding-right:.3rem;}
+.clist-g p{margin:0 0 .35rem; font:800 .7rem var(--f-b); text-transform:uppercase; letter-spacing:.12em; color:var(--cold);}
+.clist button{display:flex; align-items:center; gap:.5rem; width:100%; text-align:left; background:transparent; border:0; border-radius:var(--r); padding:.5rem .55rem; font:700 .93rem var(--f-b); color:var(--text); cursor:pointer;}
+.clist button span{flex:1;}
+.clist button small{color:var(--muted); font-weight:600;}
+.clist button svg{color:var(--accent);}
+.clist button:hover{background:var(--sand);}
+.clist button.on{background:var(--night); color:#fff;}
+.clist button.on small,.clist button.on svg{color:var(--accent-l);}
+.carte-note{margin:0; font-size:.82rem; color:var(--muted);}
+.carte-note a{color:var(--accent-d); font-weight:800;}
+.carte-map{min-height:440px; position:relative; background:#dfecf4;}
+#carte{position:absolute; inset:0; background:#dfecf4; font-family:var(--f-b);}
+.cpin{background:none; border:0;}
+.cpin span{display:block; width:100%; height:100%; background:var(--accent); border:3px solid #fff; border-radius:50% 50% 50% 0; transform:rotate(-45deg) scale(.82); transform-origin:50% 50%; box-shadow:0 4px 10px rgba(10,42,71,.35); position:relative;}
+.cpin span::after{content:""; position:absolute; inset:28%; border-radius:50%; background:#fff;}
+.cpin-main span{background:var(--cold);}
+.cpin:hover span{background:var(--hot);}
+.ctip{background:var(--night); color:#fff; border:0; border-radius:var(--r); font:800 .78rem var(--f-b); padding:.2rem .5rem; box-shadow:none;}
+.ctip::before{display:none;}
+.leaflet-popup-content-wrapper{border-radius:var(--r-lg);}
+.leaflet-popup-content{margin:1rem 1.1rem;}
+.cpop{font-family:var(--f-b); color:var(--text);}
+.cpop-k{display:block; font-size:.66rem; font-weight:800; text-transform:uppercase; letter-spacing:.1em; color:var(--cold);}
+.cpop strong{display:block; font:800 1.15rem var(--f-d); margin-top:.15rem;}
+.cpop small{color:var(--muted); font-weight:700;}
+.cpop-s{display:flex; flex-wrap:wrap; gap:.3rem; margin:.7rem 0;}
+.cpop-s a{font-size:.74rem; font-weight:700; padding:.25rem .5rem; border-radius:999px; background:var(--sand); color:var(--text)!important; text-decoration:none;}
+.cpop-s a:hover{background:var(--night); color:#fff!important;}
+.cpop-b{display:grid; gap:.35rem;}
+.cpop-b a{display:block; text-align:center; text-decoration:none; font-weight:800; font-size:.85rem; padding:.55rem; border-radius:var(--r);}
+.cpop-call{background:var(--accent); color:#fff!important;}
+.cpop-more{border:1.5px solid var(--night); color:var(--night)!important;}
+@media (min-width:900px){
+  .carte-wrap{grid-template-columns:320px 1fr; gap:0;}
+  .carte-side{border-right:1px solid var(--line); padding:1.3rem;}
+  .clist{max-height:390px;}
+  .carte-map{min-height:600px;}
+}
+
+/* Photo « Qui sommes-nous » */
+.about-photo{position:relative;}
+.about-photo img{width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:var(--r-lg); box-shadow:0 30px 60px -20px rgba(0,0,0,.55);}
+.about-tag{position:absolute; left:-.6rem; bottom:1.4rem; background:var(--white); color:var(--text); border-radius:var(--r-lg); padding:.8rem 1.1rem; box-shadow:var(--sh); border-left:5px solid var(--accent);}
+.about-tag strong{display:block; font:900 1.5rem var(--f-d); color:var(--night); line-height:1;}
+.about-tag span{font-size:.8rem; font-weight:700; color:var(--muted);}
+
+/* Villes (page zones) sans carte statique */
+@media (min-width:900px){ .zcards-full{grid-template-columns:repeat(3,1fr);} }
+
+/* Photos de chantiers : format paysage (avant / après côte à côte) */
+.ch-img{aspect-ratio:4/3;}
+.ch-masonry{display:block; columns:1; column-gap:1.25rem;}
+.ch-masonry .ch{break-inside:avoid; margin-bottom:1.25rem;}
+.ch-masonry .ch-img{aspect-ratio:auto;}
+.ch-masonry .ch-img img{height:auto;}
+@media (min-width:600px){ .ch-masonry{columns:2;} }
+@media (min-width:900px){ .ch-masonry{columns:3; display:block;} }

@@ -96,7 +96,7 @@ SERVICES = [
       ("Intervenez-vous sur toutes les marques ?", "Oui : Atlantic, Thermor, Ariston, De Dietrich, Chaffoteaux, Saunier Duval et la plupart des autres fabricants."),
       ("Combien de temps dure un remplacement ?", "Pour un chauffe-eau électrique standard, comptez en général une demi-journée, dépose de l'ancien appareil comprise."),
     ],
-    "chantiers": ["remplacement-chauffe-eau-avant-apres", "installation-chaudiere-ballon-cuivre", "reparation-chauffe-eau-resistance"],
+    "chantiers": ["chauffe-eau-ballon-avant-apres", "installation-chaudiere-ballon-cuivre", "remplacement-chauffe-eau-avant-apres"],
   },
   {
     "slug": "installation-sanitaire", "nom": "Installation sanitaire", "court": "Sanitaire",
@@ -121,7 +121,7 @@ SERVICES = [
       ("Mon mitigeur goutte, faut-il le changer ?", "Pas toujours : une cartouche ou un joint peuvent suffire. Si le mitigeur est ancien ou introuvable en pièces détachées, un remplacement est souvent plus économique."),
       ("Intervenez-vous dans les résidences secondaires ?", "Oui, très souvent sur la côte : mise hors gel avant l'hiver, remise en eau au printemps et remplacement d'équipements fatigués."),
     ],
-    "chantiers": ["siphon-robinets-arret-lavabo", "colonne-douche-thermostatique", "wc-sous-escalier"],
+    "chantiers": ["wc-avant-apres", "douche-panneaux-avant-apres", "siphon-robinets-arret-lavabo"],
   },
   {
     "slug": "degat-des-eaux", "nom": "Dégât des eaux", "court": "Dégât des eaux",
@@ -171,12 +171,18 @@ SERVICES = [
       ("Gérez-vous aussi le carrelage et l'électricité ?", "Oui, l'artisan coordonne l'ensemble du chantier. Les éventuels travaux électriques sont réalisés dans le respect des normes en vigueur."),
       ("Puis-je garder l'usage d'une douche pendant les travaux ?", "Si vous avez une seule salle de bain, nous organisons le chantier pour limiter au maximum la période sans eau et vous prévenons à l'avance."),
     ],
-    "chantiers": ["salle-de-bain-avant-apres-3", "salle-de-bain-avant-apres-1", "salle-de-bain-double-vasque-baignoire"],
+    "chantiers": ["salle-de-bain-renovation-complete", "douche-italienne-avant-apres", "salle-de-bain-double-vasque-meuble"],
   },
 ]
 
 # ---------------------------------------------------------------- CHANTIERS
 CHANTIERS = [
+  ("salle-de-bain-renovation-complete", "Salle de bain refaite à neuf : avant / après", "Pièce entièrement reprise : douche vitrée, meuble suspendu, miroir lumineux et faïence grand format.", "renovation-salle-de-bain", 1300, 880),
+  ("douche-italienne-avant-apres", "Douche à l'italienne : avant / après", "Vieux bac à douche remplacé par une douche de plain-pied avec paroi vitrée et colonne thermostatique.", "renovation-salle-de-bain", 1172, 880),
+  ("chauffe-eau-ballon-avant-apres", "Ballon d'eau chaude remplacé : avant / après", "Chauffe-eau en fin de vie déposé et remplacé par un ballon neuf, groupe de sécurité compris.", "chauffe-eau", 1232, 880),
+  ("wc-avant-apres", "WC rénové : avant / après", "Ancien WC et lave-mains remplacés, faïence refaite, alimentation et évacuation reprises.", "installation-sanitaire", 1172, 880),
+  ("douche-panneaux-avant-apres", "Douche habillée de panneaux : avant / après", "Douche modernisée avec panneaux muraux étanches, sans gros travaux de carrelage.", "installation-sanitaire", 1400, 848),
+  ("salle-de-bain-double-vasque-meuble", "Meuble double vasque posé", "Meuble double vasque, robinetterie et évacuations neuves dans une salle de bain rénovée.", "renovation-salle-de-bain", 660, 880),
   ("salle-de-bain-avant-apres-3", "Salle de bain modernisée : avant / après", "Douche vitrée, grande vasque, miroir lumineux et WC neuf à la place d'une salle de bain vieillissante.", "renovation-salle-de-bain", 736, 1308),
   ("installation-chaudiere-ballon-cuivre", "Chaudière et ballon d'eau chaude", "Pose d'une chaudière murale et d'un ballon, réseau en cuivre, vannes et filtre.", "chauffe-eau", 736, 981),
   ("descente-eau-avant-apres", "Descente d'eau cassée : avant / après", "Descente fendue remplacée par une descente PVC neuve, avec tampon de visite.", "debouchage-canalisation", 482, 637),
